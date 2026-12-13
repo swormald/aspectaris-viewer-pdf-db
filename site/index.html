@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aspectaris PDF database viewer</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <style>
+    body { margin: 2rem auto; max-width: 60rem; padding: 0 1rem; font: 1rem system-ui; color: #3d523d; background: #f7f4ec; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PDF database viewer</h1>
+    <div id="gallery"></div>
+    <p><a id="paper" hidden>Open selected publication</a></p>
+  </main>
+  <script type="module">
+    import { renderPublicationGallery } from './src/viewer.js';
+
+    const rows = [
+      { title: 'Sensory processing in autism', year: 2009, design: 'Meta-analysis', url: 'https://doi.org/10.1007/s10803-008-0593-3' },
+      { title: 'Sensory integration therapy for children with autism and sensory processing difficulties', year: 2022, design: 'Randomized controlled trial', url: 'https://doi.org/10.3310/TQGE0020' },
+    ];
+    const paperLink = document.querySelector('#paper');
+    renderPublicationGallery(document.querySelector('#gallery'), {
+      rows,
+      onSelect(row) {
+        paperLink.href = row.url;
+        paperLink.hidden = false;
+      },
+    });
+  </script>
+</body>
+</html>

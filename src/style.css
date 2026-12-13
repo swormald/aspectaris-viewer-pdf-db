@@ -1,0 +1,47 @@
+.ot-publication-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(13rem * var(--ot-scale, 1))), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ot-publication {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: .6rem;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: .75rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.ot-publication[aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }
+.ot-publication small { display: block; margin-top: .3rem; }
+
+.ot-citation-thumbnail {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(65%, 7.5rem);
+  aspect-ratio: 3 / 4;
+  border: 1px solid currentColor;
+  color: #3d523d;
+  background: white;
+  font-size: .75rem;
+}
+
+.ot-citation-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

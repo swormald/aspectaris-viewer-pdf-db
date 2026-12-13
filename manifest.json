@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "8d0786e4-7850-48a2-ba80-1050298f9444",
+  "repoType": "viewer-document",
+  "name": "PDF database viewer",
+  "accepts": ["aspectaris.ot-papers.v1"],
+  "entrypoints": {
+    "module": "src/viewer.js",
+    "stylesheet": "src/style.css"
+  }
+}
