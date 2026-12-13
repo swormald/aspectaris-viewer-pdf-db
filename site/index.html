@@ -26,6 +26,7 @@
     const paperLink = document.querySelector('#paper');
     renderPublicationGallery(document.querySelector('#gallery'), {
       rows,
+      onOpen(row) { window.location.assign(row.url); },
       onSelect(row) {
         paperLink.href = row.url;
         paperLink.hidden = false;
