@@ -1,11 +1,22 @@
 .ot-publication-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: 1rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
+[data-tile-size="compact"] .ot-publication-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+}
+
+[data-tile-size="large"] .ot-publication-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+[data-tile-size="compact"] .ot-citation-thumbnail { width: min(100%, 6rem); }
+[data-tile-size="large"] .ot-citation-thumbnail { width: min(100%, 12rem); }
 
 .ot-publication {
   display: grid;
