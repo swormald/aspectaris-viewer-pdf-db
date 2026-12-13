@@ -29,6 +29,7 @@
 .ot-publication small { display: block; margin-top: .3rem; }
 
 .ot-citation-thumbnail {
+  position: relative;
   display: grid;
   place-items: center;
   justify-self: center;
@@ -39,6 +40,8 @@
   background: white;
   font-size: .75rem;
 }
+
+.ot-citation-thumbnail__pending { position: absolute; inset: 0; opacity: 0; }
 
 .ot-citation-thumbnail img {
   width: 100%;

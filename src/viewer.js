@@ -31,7 +31,12 @@ function makeTile(row, baseUrl) {
     const image = document.createElement('img');
     image.alt = preview?.alt || '';
     image.loading = 'lazy';
-    image.addEventListener('load', () => cover.replaceChildren(image), { once: true });
+    image.className = 'ot-citation-thumbnail__pending';
+    image.addEventListener('load', () => {
+      image.removeAttribute('class');
+      cover.replaceChildren(image);
+    }, { once: true });
+    image.addEventListener('error', () => image.remove(), { once: true });
     image.src = url;
     cover.append(image);
   }
