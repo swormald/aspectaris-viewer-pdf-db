@@ -1,7 +1,9 @@
 # Aspectaris PDF database viewer
 
-Render publication tiles in the main viewing area. The host resolves the selected organization’s index, passes its rows to the viewer, and handles zoom navigation to the selected paper.
+Render publication tiles in the main viewing area. Scroll browses the gallery. Double-click or press Enter to open a tile. Command + scroll down opens the selected tile.
 
-Import `renderPublicationGallery(container, { rows, onSelect })` from `src/viewer.js` and include `src/style.css`. A row provides a title, optional year and study design, and optional `thumbnailUrl`. The callback receives the selected row.
+Import `renderPublicationGallery(container, { rows, baseUrl, onSelect, onOpen })` from `src/viewer.js` and include `src/style.css`. Each row has a title and can include author, year, study design, access status, and a summary or abstract excerpt. Both callbacks receive the full row.
+
+For a cover, supply `preview: { kind: "image", url, alt }`. URLs can point to an existing image host or a database-hosted file. Relative URLs resolve against `baseUrl`, typically the organization index URL. The previous `thumbnailUrl` field also works. A row without a working image displays its citation as the cover.
 
 [Open the standalone demo](https://swormald.github.io/aspectaris-viewer-pdf-db/).

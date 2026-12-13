@@ -1,4 +1,14 @@
-function makeTile(row) {
+function imageUrl(value, baseUrl) {
+  if (!value) return;
+  try {
+    const url = new URL(value, baseUrl);
+    if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+  } catch {
+    // The citation remains available when a preview is missing or invalid.
+  }
+}
+
+function makeTile(row, baseUrl) {
   const button = document.createElement('button');
   button.className = 'ot-publication';
   button.type = 'button';
@@ -6,15 +16,23 @@ function makeTile(row) {
 
   const cover = document.createElement('span');
   cover.className = 'ot-citation-thumbnail';
-  cover.setAttribute('aria-hidden', 'true');
-  cover.textContent = row.year ?? '';
+  const citationCover = document.createElement('span');
+  citationCover.className = 'ot-citation-thumbnail__citation';
+  const year = document.createElement('small');
+  year.textContent = [row.author, row.year].filter(Boolean).join(' · ');
+  const coverTitle = document.createElement('strong');
+  coverTitle.textContent = row.title;
+  citationCover.append(year, coverTitle);
+  cover.append(citationCover);
 
-  if (row.thumbnailUrl) {
+  const preview = row.preview;
+  const url = imageUrl(preview?.kind === 'image' ? preview.url : row.thumbnailUrl, baseUrl);
+  if (url) {
     const image = document.createElement('img');
-    image.alt = '';
+    image.alt = preview?.alt || '';
     image.loading = 'lazy';
     image.addEventListener('load', () => cover.replaceChildren(image), { once: true });
-    image.src = row.thumbnailUrl;
+    image.src = url;
     cover.append(image);
   }
 
@@ -22,13 +40,20 @@ function makeTile(row) {
   const title = document.createElement('strong');
   title.textContent = row.title;
   const citation = document.createElement('small');
-  citation.textContent = [row.year, row.design].filter(Boolean).join(' · ');
+  citation.textContent = [row.author, row.year, row.design, row.access].filter(Boolean).join(' · ');
   summary.append(title, citation);
+  const description = row.summary || row.abstract || preview?.description;
+  if (description) {
+    const excerpt = document.createElement('small');
+    excerpt.className = 'ot-publication__excerpt';
+    excerpt.textContent = description;
+    summary.append(excerpt);
+  }
   button.append(cover, summary);
   return button;
 }
 
-export function renderPublicationGallery(container, { rows, onSelect, onOpen }) {
+export function renderPublicationGallery(container, { rows, onSelect, onOpen, baseUrl }) {
   const list = document.createElement('ul');
   list.className = 'ot-publication-list';
   list.setAttribute('aria-label', 'Publications');
@@ -36,7 +61,7 @@ export function renderPublicationGallery(container, { rows, onSelect, onOpen }) 
   let selectedRow;
   for (const row of rows) {
     const item = document.createElement('li');
-    const button = makeTile(row);
+    const button = makeTile(row, baseUrl);
     button.addEventListener('click', () => {
       selected?.setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-pressed', 'true');
@@ -58,7 +83,7 @@ export function renderPublicationGallery(container, { rows, onSelect, onOpen }) 
   list.addEventListener('wheel', event => {
     if (!event.metaKey || event.deltaY <= 0 || !onOpen) return;
     event.preventDefault();
-    const hovered = event.target.closest('button');
+    const hovered = event.target.closest?.('button');
     if (!selectedRow && hovered && list.contains(hovered)) hovered.click();
     if (selectedRow) onOpen(selectedRow);
   }, { passive: false });

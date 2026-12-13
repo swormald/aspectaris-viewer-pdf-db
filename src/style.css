@@ -32,7 +32,7 @@
   display: grid;
   place-items: center;
   justify-self: center;
-  width: min(65%, 7.5rem);
+  width: min(100%, 9rem);
   aspect-ratio: 3 / 4;
   border: 1px solid currentColor;
   color: #3d523d;
@@ -44,4 +44,20 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+
+.ot-citation-thumbnail__citation {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  padding: .65rem;
+}
+
+.ot-citation-thumbnail__citation strong,
+.ot-publication__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
 }
