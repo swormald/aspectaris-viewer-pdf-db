@@ -28,11 +28,12 @@ function makeTile(row) {
   return button;
 }
 
-export function renderPublicationGallery(container, { rows, onSelect }) {
+export function renderPublicationGallery(container, { rows, onSelect, onOpen }) {
   const list = document.createElement('ul');
   list.className = 'ot-publication-list';
   list.setAttribute('aria-label', 'Publications');
   let selected;
+  let selectedRow;
   for (const row of rows) {
     const item = document.createElement('li');
     const button = makeTile(row);
@@ -40,11 +41,27 @@ export function renderPublicationGallery(container, { rows, onSelect }) {
       selected?.setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-pressed', 'true');
       selected = button;
+      selectedRow = row;
       onSelect(row);
     });
+    if (onOpen) {
+      button.addEventListener('dblclick', () => onOpen(row));
+      button.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        onOpen(row);
+      });
+    }
     item.append(button);
     list.append(item);
   }
+  list.addEventListener('wheel', event => {
+    if (!event.metaKey || event.deltaY <= 0 || !onOpen) return;
+    event.preventDefault();
+    const hovered = event.target.closest('button');
+    if (!selectedRow && hovered && list.contains(hovered)) hovered.click();
+    if (selectedRow) onOpen(selectedRow);
+  }, { passive: false });
   container.replaceChildren(list);
   if (rows.length === 1) list.querySelector('button').click();
 }
